@@ -1,0 +1,231 @@
+
+<style>
+.wrap { padding: 1rem 0; font-size: 13px; color: var(--color-text-primary); }
+.section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.04em; margin: 16px 0 6px; text-transform: uppercase; }
+.card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; margin-bottom: 8px; }
+.card-title { font-weight: 500; font-size: 13px; margin-bottom: 8px; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; }
+.row:last-child { border-bottom: none; }
+.lbl { color: var(--color-text-secondary); }
+.val { font-weight: 500; }
+.val-input { width: 52px; text-align: right; border: 0.5px solid var(--color-border-secondary); border-radius: 4px; padding: 2px 6px; font-size: 12px; background: var(--color-background-primary); color: var(--color-text-primary); font-family: inherit; }
+.result-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.result-row:last-child { border-bottom: none; }
+.highlight { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; margin-top: 8px; }
+.big-num { font-size: 22px; font-weight: 500; }
+.big-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.mini-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 10px; }
+.warn { color: #854F0B; font-size: 11px; margin-top: 4px; }
+.ok { color: #0F6E56; font-size: 11px; margin-top: 4px; }
+@media (prefers-color-scheme: dark) { .warn { color: #FAC775; } .ok { color: #5DCAA5; } }
+
+table.sched { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 6px; }
+table.sched thead th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); padding: 5px 7px; border-bottom: 1px solid var(--color-border-tertiary); text-align: left; }
+table.sched tbody tr { border-bottom: 0.5px solid var(--color-border-tertiary); }
+table.sched tbody tr:last-child { border-bottom: none; }
+table.sched td { padding: 6px 7px; font-size: 11px; vertical-align: middle; }
+.t-time { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; width: 80px; }
+.t-dur { color: var(--color-text-tertiary); text-align: right; width: 36px; }
+.pill { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 500; }
+.pill-teal { background: #E1F5EE; color: #085041; }
+.pill-amber { background: #FAEEDA; color: #633806; }
+.pill-purple { background: #EEEDFE; color: #3C3489; }
+.pill-gray { background: #F1EFE8; color: #444441; }
+.pill-blue { background: #E6F1FB; color: #0C447C; }
+@media (prefers-color-scheme: dark) {
+  .pill-teal { background: #085041; color: #9FE1CB; }
+  .pill-amber { background: #633806; color: #FAC775; }
+  .pill-purple { background: #3C3489; color: #CECBF6; }
+  .pill-gray { background: #444441; color: #D3D1C7; }
+  .pill-blue { background: #0C447C; color: #B5D4F4; }
+}
+.srow td { background: var(--color-background-secondary); font-size: 10px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.03em; padding: 6px 7px; }
+.note-cell { font-size: 10px; color: var(--color-text-tertiary); }
+.controls-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; align-items: center; }
+.controls-row label { font-size: 12px; color: var(--color-text-secondary); }
+</style>
+
+<div class="wrap">
+
+<div class="section-label">Step 1 — Evaluation design inputs</div>
+<div class="card">
+  <div class="card-title">Adjust to match your group's decisions</div>
+  <div class="row"><span class="lbl">Faculty per group</span><input class="val-input" id="n-faculty" type="number" min="4" max="12" value="8" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Teach Back duration (min)</span><input class="val-input" id="t-tb" type="number" min="3" max="10" value="6" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Rubric completion (min)</span><input class="val-input" id="t-rubric" type="number" min="1" max="5" value="2" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Evaluee private brief (min)</span><input class="val-input" id="t-brief" type="number" min="0" max="3" value="1" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Transition between evaluees (min)</span><input class="val-input" id="t-trans" type="number" min="0" max="3" value="1" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Group student-role brief (once, min)</span><input class="val-input" id="t-group-brief" type="number" min="1" max="5" value="2" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Number of groups</span><input class="val-input" id="n-groups" type="number" min="2" max="6" value="4" oninput="calc()"></div>
+  <div class="row"><span class="lbl">Start time (HH:MM)</span><input class="val-input" id="start-time" type="time" value="08:00" style="width:80px" oninput="calc()"></div>
+</div>
+
+<div class="section-label">Step 2 — Evaluation math</div>
+<div class="card" id="eval-math-card">
+</div>
+
+<div class="section-label">Step 3 — Full FDP schedule</div>
+<div class="controls-row">
+  <span style="font-size:11px;color:var(--color-text-secondary)">All times auto-derive from inputs above</span>
+</div>
+<div class="card" style="padding:8px 10px">
+  <table class="sched" id="sched-table"></table>
+</div>
+
+<div id="warnings-block"></div>
+
+</div>
+
+<script>
+function toHHMM(totalMins) {
+  const h = Math.floor(Math.abs(totalMins) / 60);
+  const m = Math.abs(totalMins) % 60;
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+}
+function addMins(baseMins, delta) {
+  return toHHMM(baseMins + delta);
+}
+function parseTime(str) {
+  const [h,m] = (str||'08:00').split(':').map(Number);
+  return h*60 + (m||0);
+}
+
+function calc() {
+  const nFac = parseInt(document.getElementById('n-faculty').value)||8;
+  const tTB = parseInt(document.getElementById('t-tb').value)||6;
+  const tRubric = parseInt(document.getElementById('t-rubric').value)||2;
+  const tBrief = parseInt(document.getElementById('t-brief').value)||1;
+  const tTrans = parseInt(document.getElementById('t-trans').value)||1;
+  const tGroupBrief = parseInt(document.getElementById('t-group-brief').value)||2;
+  const nGroups = parseInt(document.getElementById('n-groups').value)||4;
+  const startMins = parseTime(document.getElementById('start-time').value);
+
+  const perEvaluee = tBrief + tTB + tRubric + tTrans;
+  const evalWindow = tGroupBrief + (nFac * perEvaluee);
+  const totalFaculty = nFac * nGroups;
+
+  // Variation strategy recommendation
+  const varRec = nFac <= 4 ? nFac + ' unique tasks (1 per person)' :
+                 nFac <= 8 ? nFac + ' unique tasks recommended — no repeats within a group' :
+                 Math.ceil(nFac/2) + ' tasks minimum (2 per task max)';
+
+  // Math card
+  document.getElementById('eval-math-card').innerHTML = `
+    <div class="grid2">
+      <div class="mini-card"><div class="big-num">${perEvaluee} min</div><div class="big-label">Per evaluee (brief + TB + rubric + transition)</div></div>
+      <div class="mini-card"><div class="big-num">${evalWindow} min</div><div class="big-label">Evaluation window needed per group</div></div>
+      <div class="mini-card"><div class="big-num">${totalFaculty}</div><div class="big-label">Total faculty (${nGroups} groups × ${nFac})</div></div>
+      <div class="mini-card"><div class="big-num">${varRec.split(' ')[0]}</div><div class="big-label">${varRec.includes('unique') ? 'Unique tasks needed' : 'Min tasks needed'}</div></div>
+    </div>
+    <div class="${evalWindow > 60 ? 'warn' : 'ok'}" style="margin-top:10px">
+      ${evalWindow > 60 ? '⚠ Evaluation window (' + evalWindow + ' min) exceeds the original 60-min slot. Schedule updated below.' : '✓ Evaluation window fits within 60 min.'}
+    </div>
+  `;
+
+  // Build schedule blocks
+  // Fixed blocks (minutes from start)
+  const orientation = 15;
+  const tbDemo = 30;
+  const tbPractice = 60;
+  const breakDur = 15;
+  const evalBriefing = 10;
+  const onlineAssess = 30;
+  const closing = 20;
+
+  // Dynamic
+  const evalPerGroup = evalWindow;
+  const onlineLearning = evalPerGroup; // each non-eval group does online learning during eval window
+
+  let cursor = 0;
+  const blocks = [
+    { label: 'Orientation & logistics', pill: 'gray', note: 'WF Trainer leads, full group', dur: orientation },
+    { label: 'WF Trainer: Teach Back demo + video examples', pill: 'teal', note: 'Full group — good/fair/poor', dur: tbDemo },
+    { label: 'Small group practice + peer feedback', pill: 'teal', note: 'WF Trainer circulates across 4 groups', dur: tbPractice },
+    { label: 'Break', pill: 'gray', note: '', dur: breakDur },
+    { label: 'Evaluation briefing', pill: 'amber', note: 'Trainer briefs student-role faculty; evaluees review tasks', dur: evalBriefing },
+    { label: 'EVALUATION ROTATION', pill: 'amber', note: `Groups rotate: each group gets ${evalPerGroup} min eval window`, dur: evalPerGroup * nGroups, isRotation: true, evalPerGroup, nGroups, onlineLearning, onlineAssess, startCursor: null },
+    { label: 'Closing, debrief + rubric return', pill: 'gray', note: 'Q&A, next steps, certification pathway', dur: closing },
+  ];
+
+  // Build schedule table
+  let html = `<thead><tr>
+    <th style="width:80px">Start</th>
+    <th style="width:80px">End</th>
+    <th>Activity</th>
+    <th style="width:36px;text-align:right">Min</th>
+  </tr></thead><tbody>`;
+
+  let c = 0;
+  blocks.forEach(blk => {
+    if (blk.isRotation) {
+      html += `<tr class="srow"><td colspan="4">Evaluation rotation + online learning/assessment (sequential groups)</td></tr>`;
+      for (let g = 0; g < nGroups; g++) {
+        const gLabel = String.fromCharCode(65+g);
+        const evalStart = addMins(startMins, c + g * evalPerGroup);
+        const evalEnd   = addMins(startMins, c + (g+1) * evalPerGroup);
+        // Other groups: online learning or assessment
+        const otherDetails = [];
+        for (let og = 0; og < nGroups; og++) {
+          if (og === g) continue;
+          const oLabel = String.fromCharCode(65+og);
+          // Groups that already had eval do assessment, others do online learning
+          if (og < g) {
+            otherDetails.push(`Grp ${oLabel}: <span class="pill pill-purple">online assessment</span>`);
+          } else {
+            otherDetails.push(`Grp ${oLabel}: <span class="pill pill-blue">online learning</span>`);
+          }
+        }
+        html += `<tr>
+          <td class="t-time">${evalStart}</td>
+          <td class="t-time">${evalEnd}</td>
+          <td>
+            <span class="pill pill-amber">Group ${gLabel} — Teach Back evaluations</span>
+            <span class="note-cell" style="margin-left:6px">WF Trainer</span>
+            <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;font-size:10px;color:var(--color-text-secondary)">${otherDetails.join(' &nbsp;')}</div>
+          </td>
+          <td class="t-dur">${evalPerGroup}</td>
+        </tr>`;
+      }
+      c += evalPerGroup * nGroups;
+    } else {
+      const tStart = addMins(startMins, c);
+      const tEnd   = addMins(startMins, c + blk.dur);
+      html += `<tr>
+        <td class="t-time">${tStart}</td>
+        <td class="t-time">${tEnd}</td>
+        <td>
+          <span class="pill pill-${blk.pill}">${blk.label}</span>
+          ${blk.note ? `<span class="note-cell" style="margin-left:6px">${blk.note}</span>` : ''}
+        </td>
+        <td class="t-dur">${blk.dur}</td>
+      </tr>`;
+      c += blk.dur;
+    }
+  });
+
+  const totalMin = orientation + tbDemo + tbPractice + breakDur + evalBriefing + (evalPerGroup * nGroups) + closing;
+  const endTime = addMins(startMins, totalMin);
+  const totalH = Math.floor(totalMin/60);
+  const totalM = totalMin % 60;
+
+  html += `<tr style="border-top:1px solid var(--color-border-primary)">
+    <td class="t-time" style="font-weight:500">${addMins(startMins,0)}</td>
+    <td class="t-time" style="font-weight:500">${endTime}</td>
+    <td style="font-weight:500;font-size:12px">Total program</td>
+    <td class="t-dur" style="font-weight:500">${totalH}h ${totalM}m</td>
+  </tr>`;
+
+  html += '</tbody>';
+  document.getElementById('sched-table').innerHTML = html;
+
+  // Warnings
+  let warns = '';
+  if (evalWindow > 75) warns += `<div class="warn" style="margin-top:8px">⚠ ${evalWindow}-min eval window is long. Consider reducing evaluees per group or trimming transition time.</div>`;
+  if (totalMin > 390) warns += `<div class="warn" style="margin-top:4px">⚠ Program exceeds 6.5 hours. Consider a lunch break or second trainer to run groups in parallel.</div>`;
+  if (totalMin <= 330) warns += `<div class="ok" style="margin-top:8px">✓ Program fits within 5.5 hours.</div>`;
+  document.getElementById('warnings-block').innerHTML = warns;
+}
+
+calc();
+</script>
